@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:graphql_bloc/search/view/view.dart';
-import 'package:graphql_bloc/weather/cubit/weather_cubit.dart';
-import 'package:graphql_bloc/weather/widgets/widgets.dart';
+import 'package:weather_bloc/search/view/view.dart';
+import 'package:weather_bloc/weather/cubit/weather_cubit.dart';
+import 'package:weather_bloc/weather/widgets/widgets.dart';
 
 class WeatherPage extends StatelessWidget {
   const WeatherPage({super.key});

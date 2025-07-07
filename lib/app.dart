@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:graphql_bloc/weather/cubit/weather_cubit.dart';
-import 'package:graphql_bloc/weather/view/weather_page.dart';
-import 'package:graphql_bloc/weather/weather.dart';
+import 'package:weather_bloc/weather/cubit/weather_cubit.dart';
+import 'package:weather_bloc/weather/view/weather_page.dart';
+import 'package:weather_bloc/weather/weather.dart';
 import 'package:weather_repository/weather_repository.dart'
     show WeatherCondition, WeatherRepository;
 

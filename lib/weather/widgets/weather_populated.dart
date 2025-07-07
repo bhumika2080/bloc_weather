@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:graphql_bloc/weather/models/models.dart';
+import 'package:weather_bloc/weather/models/models.dart';
 import 'package:weather_repository/weather_repository.dart'
     show WeatherCondition;
 

@@ -1,11 +1,12 @@
 import 'package:equatable/equatable.dart';
-import 'package:graphql_bloc/weather/models/models.dart';
+import 'package:weather_bloc/weather/models/models.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:weather_repository/weather_repository.dart'
     show WeatherRepository;
 
 part 'weather_cubit.g.dart';
+
 part 'weather_state.dart';
 
 class WeatherCubit extends HydratedCubit<WeatherState> {
