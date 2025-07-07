@@ -1,0 +1,47 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:graphql_bloc/search/view/view.dart';
+import 'package:graphql_bloc/weather/cubit/weather_cubit.dart';
+import 'package:graphql_bloc/weather/widgets/widgets.dart';
+
+class WeatherPage extends StatelessWidget {
+  const WeatherPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        actions: [
+          // IconButton(
+          //     onPressed: () => Navigator.of(context).push(SettingsPage.route()),
+          //     icon: Icon(Icons.settings))
+        ],
+      ),
+      body: Center(
+        child:
+            BlocBuilder<WeatherCubit, WeatherState>(builder: (context, state) {
+          return switch (state.status) {
+            WeatherStatus.initial => WeatherEmpty(),
+            WeatherStatus.loading => WeatherLoading(),
+            WeatherStatus.success => WeatherPopulated(
+                weather: state.weather,
+                units: state.temperatureUnits,
+                onRefresh: () => context.read<WeatherCubit>().refreshWeather(),
+              ),
+            WeatherStatus.failure => WeatherError(),
+          };
+        }),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () async {
+          final city = await Navigator.of(context).push(SearchPage.route());
+          if (!context.mounted) return;
+
+          await context.read<WeatherCubit>().fetchWeather(city);
+        },
+        child: const Icon(Icons.search, semanticLabel: 'Search'),
+      ),
+    );
+  }
+}
